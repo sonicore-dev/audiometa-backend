@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Audio Update Check</title>
+</head>
+<body>
+    <h1>To Audio App Update Info</h1>
+
+    <button id="check-btn">Check Updates</button>
+
+    <div id="update-info">
+        <p>Loading update information...</p>
+    </div>
+
+    <script>
+        async function fetchUpdate() {
+            const container = document.getElementById('update-info');
+            container.innerHTML = `<p>Checking for updates...</p>`;
+
+            try {
+                const response = await fetch('/api/check-update');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch update info');
+                }
+                const data = await response.json();
+
+                container.innerHTML = `
+                    <p><strong>Version Name:</strong> ${data.version_name}</p>
+                    <p><strong>Version Code:</strong> ${data.version_code}</p>
+                    ${data.release_notes ? `<p><strong>Release Notes:</strong> ${data.release_notes}</p>` : ''}
+                `;
+            } catch (error) {
+                container.innerHTML = `
+                    <p style="color:red;">Error: ${error.message}</p>
+                `;
+            }
+        }
+
+        fetchUpdate();
+        document.getElementById('check-btn').addEventListener('click', fetchUpdate);
+    </script>
+</body>
+</html>

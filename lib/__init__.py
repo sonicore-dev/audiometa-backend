@@ -1,0 +1,1 @@
+from lib.utils.updates_check import router as updates_check_router
